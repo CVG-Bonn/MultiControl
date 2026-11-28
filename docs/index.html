@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MultiControl</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo"><h2>MultiControl</h2></div>
+    <div class="nav-links">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<section class="banner">
+  <div class="banner-content">
+    <div class="banner-text">
+      <h2 class="banner-title">MultiControl</h2>
+      <h3 class="banner-subtitle">A Geometry-Aware Multi-Agent Egocentric Video World Model with 3D Full-Body Pose Control</h3>
+      <div class="authors">
+        <a href="https://scholar.google.com/citations?user=kojTGo8AAAAJ&hl=en" target="_blank"><sup><strong>*</strong></sup>Sina Mokhtarzadeh Azar<sup>1,2</sup></a>,
+        <a href="https://pallottaenrico.github.io/" target="_blank"><sup><strong>*</strong></sup>Enrico Pallotta<sup>1,2</sup></a>,
+        <span>Sina Raoufi<sup>1</sup></span>,
+        <a href="https://scholar.google.com/citations?user=i2LqZCwAAAAJ&hl=en" target="_blank">Lars Doorenbos<sup>1,2</sup></a>,
+        <a href="https://scholar.google.com/citations?user=6jXE6SYAAAAJ&hl=en" target="_blank">Serdar Ozsoy<sup>1,2</sup></a>,
+        <a href="https://www.umariqbal.info/" target="_blank">Umar Iqbal<sup>3</sup></a>,
+        <a href="https://scholar.google.de/citations?user=1CLaPMEAAAAJ" target="_blank">Juergen Gall<sup>1,2</sup></a>
+        <br><br>
+        <sup>1</sup>University of Bonn <sup>2</sup>Lamarr Institute for Machine Learning and Artificial Intelligence <sup>3</sup>NVIDIA
+        <br>
+        *Equal Contribution
+      </div>
+      <div class="banner-links">
+        <a class="link-btn" href="#">Paper</a>
+        <a class="link-btn" href="#">Code</a>
+        <a class="link-btn" href="#">Model</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="overview">
+  <div class="container">
+    <div class="tldr-content">
+      <p><strong>TL;DR:</strong> MultiControl generates the egocentric videos of several people in the same place at once.
+      Every agent is controlled by a <strong>3D body pose</strong>, and all views show the same world.</p>
+    </div>
+    <img class="figure-img" src="assets/teaser.png" alt="Three agents with their 3D poses and the generated views of each agent over time">
+  </div>
+</section>
+
+<section class="block alt abstract" id="abstract" style="text-align:left">
+  <div class="container">
+    <div class="abstract-content" style="text-align:left; margin:0; max-width:none">
+      <h3>Abstract</h3>
+      <p>Video world models are capable of generating and exploring new worlds mostly through the perspective of a single agent. These isolated worlds do not take into account the other agents that may share the same world and interact with it and with one another. We introduce <strong>MultiControl</strong>, the first multi-agent egocentric video world model with 3D full-body pose control, as a step toward shared worlds where people can act and interact. To keep the views of agents mutually consistent, we introduce cross-view attention blocks with URoPE as the geometric positional embedding. We also propose Body-Ray, a second branch that conditions each view on the 3D joints of the other agents. We design a training recipe that makes MultiControl flexible. The same model handles a variable number of agents, takes any available context views as input, and works whether or not an agent's full-body pose is given. Finally, we propose an evaluation based on counterfactual edits of the body poses, which tests whether the generated views follow changes in each agent's motion. MultiControl outperforms all compared multi-agent baselines in visual quality and in reproducing the poses of other agents across views.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="model">
+  <div class="container">
+    <div class="figrow one">
+      <figure>
+        <img class="figure-img" src="assets/pipeline.png" alt="Overview of the model: one diffusion transformer per view with shared weights, linked by cross-view attention">
+        <figcaption><strong>Overview of MultiControl.</strong> The views of all agents are generated jointly by a DiT with shared weights across agents. Each agent is conditioned on its own pose, and a cross-view attention layer gives access to the tokens of the other agents, using the camera poses of all agents.</figcaption>
+      </figure>
+    </div>
+    <div class="figrow pair">
+      <figure>
+        <img class="figure-img" src="assets/crossview_geo.png" alt="Cross-view attention: a token of one view is placed at fixed depths along its pixel ray and projected into the other view">
+        <figcaption><strong>Cross-view attention with URoPE.</strong> In every block of the model, the tokens of a view attend to the tokens of the other views. URoPE places each token of another view at fixed depths along its pixel ray and projects these points into the view of the query, so the attention score depends on how close a projected key lies to the query.</figcaption>
+      </figure>
+      <figure>
+        <img class="figure-img" src="assets/bodyray.png" alt="Body-Ray: the attention between one body joint and every image token on a real frame">
+        <figcaption><strong>Body-Ray.</strong> A second branch conditions each view on the 3D joints of the other agents. The image tokens of the view attend to these joints as seen from its camera. The panels show, on a real frame, the geometric part of the attention score between one joint (green circle) and every image token.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="method">
+  <div class="container">
+    <h3 class="head">How MultiControl works</h3>
+    <p class="lead">A real sample with three agents in 3D, from the inputs to the generated views.</p>
+    <div class="player"><video controls playsinline preload="metadata" poster="assets/posters/method.jpg" src="assets/videos/method.mp4"></video></div>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <div class="container">
+    <h3 class="head">Results</h3>
+    <div class="results">
+      <nav class="toc" id="toc" aria-label="Result clips"></nav>
+      <div>
+        <div class="player"><video id="resVideo" controls playsinline muted preload="metadata"></video></div>
+        <p class="lead now"><strong id="secTitle"></strong> <span id="secText"></span></p>
+        <p class="note">The clips play one after the other. Pick any clip on the left.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="citation" id="citation">
+  <div class="container">
+    <h2 class="section-title">Citation</h2>
+    <div class="citation-box"><pre><code>BibTeX (to be added)</code></pre></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><p>Draft page, offline preview.</p></div></footer>
+
+<script>
+const DATA = [{"key": "joint", "tab": "Joint generation", "title": "Joint generation of all views", "text": "All views are generated together from 13 context frames per view and the 3D pose of every agent.", "clips": [{"src": "assets/videos/joint_1.mp4", "poster": "assets/posters/joint_1.jpg", "mb": 3.2, "label": "Sample 1"}, {"src": "assets/videos/joint_2.mp4", "poster": "assets/posters/joint_2.jpg", "mb": 3.6, "label": "Sample 2"}, {"src": "assets/videos/joint_3.mp4", "poster": "assets/posters/joint_3.jpg", "mb": 3.4, "label": "Sample 3"}]}, {"key": "edits", "tab": "Counterfactual edits", "title": "Counterfactual motion edits", "text": "Same context frames, new motions. Every view has to show the change.", "clips": [{"src": "assets/videos/edits_1.mp4", "poster": "assets/posters/edits_1.jpg", "mb": 4.0, "label": "Sample 1"}, {"src": "assets/videos/edits_2.mp4", "poster": "assets/posters/edits_2.jpg", "mb": 3.1, "label": "Sample 2"}, {"src": "assets/videos/edits_3.mp4", "poster": "assets/posters/edits_3.jpg", "mb": 3.7, "label": "Sample 3"}]}, {"key": "exo", "tab": "Exo-to-multi-ego", "title": "Exo-to-multi-ego generation", "text": "A1 and A2 get no context frames. Their views are generated from the view of A3 and the poses.", "clips": [{"src": "assets/videos/exo_1.mp4", "poster": "assets/posters/exo_1.jpg", "mb": 3.9, "label": "Sample 1"}, {"src": "assets/videos/exo_2.mp4", "poster": "assets/posters/exo_2.jpg", "mb": 2.5, "label": "Sample 2"}, {"src": "assets/videos/exo_3.mp4", "poster": "assets/posters/exo_3.jpg", "mb": 2.2, "label": "Separate vs. joint"}, {"src": "assets/videos/exo_4.mp4", "poster": "assets/posters/exo_4.jpg", "mb": 3.2, "label": "Separate vs. joint, edited motion"}]}, {"key": "a3", "tab": "Body pose for A3", "title": "A full-body pose for A3", "text": "A3 is usually controlled by its head pose. The same model also accepts a full-body pose for A3.", "clips": [{"src": "assets/videos/a3_1.mp4", "poster": "assets/posters/a3_1.jpg", "mb": 3.4, "label": "Sample 1"}, {"src": "assets/videos/a3_2.mp4", "poster": "assets/posters/a3_2.jpg", "mb": 5.1, "label": "Sample 2"}]}, {"key": "more", "tab": "More agents", "title": "More agents at test time", "text": "Agents can be added at test time, with a full-body pose and no context frames.", "clips": [{"src": "assets/videos/more_1.mp4", "poster": "assets/posters/more_1.jpg", "mb": 4.3, "label": "Four agents"}, {"src": "assets/videos/more_2.mp4", "poster": "assets/posters/more_2.jpg", "mb": 2.9, "label": "Five agents, sample 1"}, {"src": "assets/videos/more_3.mp4", "poster": "assets/posters/more_3.jpg", "mb": 3.6, "label": "Five agents, sample 2"}]}, {"key": "unseen", "tab": "Unseen places", "title": "Unseen places", "text": "Places and people never seen in training. These recordings have two agents, A1 and A2.", "clips": [{"src": "assets/videos/unseen_1.mp4", "poster": "assets/posters/unseen_1.jpg", "mb": 1.7, "label": "Joint generation"}, {"src": "assets/videos/unseen_2.mp4", "poster": "assets/posters/unseen_2.jpg", "mb": 1.6, "label": "Exo-to-ego"}, {"src": "assets/videos/unseen_3.mp4", "poster": "assets/posters/unseen_3.jpg", "mb": 1.7, "label": "Edited motion 1"}, {"src": "assets/videos/unseen_4.mp4", "poster": "assets/posters/unseen_4.jpg", "mb": 2.3, "label": "Edited motion 2"}, {"src": "assets/videos/unseen_5.mp4", "poster": "assets/posters/unseen_5.jpg", "mb": 2.1, "label": "Added agent"}]}, {"key": "h4d", "tab": "Unseen dataset", "title": "A dataset never seen in training", "text": "Harmony4D was not used for training. Its body poses come from SMPL fits, and the model is applied as it is.", "clips": [{"src": "assets/videos/h4d_1.mp4", "poster": "assets/posters/h4d_1.jpg", "mb": 2.7, "label": "Karate"}, {"src": "assets/videos/h4d_2.mp4", "poster": "assets/posters/h4d_2.jpg", "mb": 2.4, "label": "Ballroom"}]}, {"key": "long", "tab": "Long rollouts", "title": "Long rollouts", "text": "10.8 seconds in five chunks. Each chunk continues from the last 13 generated frames.", "clips": [{"src": "assets/videos/long_1.mp4", "poster": "assets/posters/long_1.jpg", "mb": 3.0, "label": "Sample"}]}, {"key": "rt", "tab": "Real time", "title": "Real-time generation", "text": "The self-forcing variant of MultiControl generates all views with 4 sampling steps, in real time on 4 H100 GPUs.", "clips": [{"src": "assets/videos/rt_1.mp4", "poster": "assets/posters/rt_1.jpg", "mb": 6.4, "label": "Sample"}]}];
+const video = document.getElementById("resVideo"), toc = document.getElementById("toc");
+const flat = [];
+DATA.forEach((s, i) => {
+  const g = document.createElement("div"); g.className = "toc-group";
+  const h = document.createElement("div"); h.className = "toc-head"; h.textContent = s.title; g.append(h);
+  s.clips.forEach((c, k) => {
+    const b = document.createElement("button"); b.className = "toc-item"; b.type = "button";
+    b.textContent = s.clips.length > 1 ? c.label : "Play";
+    const n = flat.length; flat.push({s, c, b});
+    b.addEventListener("click", () => play(n, true)); g.append(b);
+  });
+  toc.append(g);
+});
+let cur = 0;
+function play(n, start) {
+  cur = n; const {s, c, b} = flat[n];
+  flat.forEach(f => f.b.setAttribute("aria-current", f.b === b));
+  video.poster = c.poster; video.src = c.src;
+  document.getElementById("secTitle").textContent = s.title + ".";
+  document.getElementById("secText").textContent = s.text;
+  const r = b.getBoundingClientRect(), t = toc.getBoundingClientRect();
+  if (r.top < t.top || r.bottom > t.bottom) toc.scrollTop += r.top - t.top - 40;
+  if (start) video.play().catch(() => {});
+}
+video.addEventListener("ended", () => play((cur + 1) % flat.length, true));
+play(0, false);
+</script>
+</body>
+</html>

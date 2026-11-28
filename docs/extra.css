@@ -1,0 +1,60 @@
+/* Additions to the EgoControl stylesheet for the MultiControl draft page. Fonts are local so the page works offline. */
+@font-face { font-family: 'Inter'; font-weight: 400; src: url(assets/fonts/Inter-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url(assets/fonts/Inter-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url(assets/fonts/Inter-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(assets/fonts/Inter-Bold.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 800; src: url(assets/fonts/Inter-ExtraBold.woff2) format('woff2'); }
+.container { max-width: 1280px; padding: 0 32px; }
+.block { padding: 44px 0; }
+.block.alt { background: var(--bg-secondary); }
+.block h3.head { font-size: 1.7rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; text-wrap: balance; }
+.block p.lead { font-size: 1.08rem; color: var(--text-primary); max-width: 62em; margin-bottom: 18px; }
+.player { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+.tab { font: inherit; font-weight: 600; font-size: 0.98rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-color);
+       background: #fff; color: var(--text-primary); cursor: pointer; }
+.tab:hover { border-color: var(--accent-primary); }
+.tab[aria-selected="true"] { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+.tab:focus-visible, .chip:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 2px; }
+.clipbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border-color); background: var(--bg-secondary); }
+.clipbar .what { font-weight: 600; margin-right: 6px; }
+.chip { font: inherit; font-size: 0.95rem; font-weight: 500; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: #fff;
+        color: var(--text-primary); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent-primary); color: var(--accent-primary); box-shadow: inset 0 0 0 1px var(--accent-primary); }
+.figure-img { width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.two h4 { font-size: 1.15rem; margin-bottom: 8px; }
+.note { color: var(--text-secondary); font-size: 0.95rem; margin-top: 10px; }
+.banner { padding-bottom: 36px; }
+.abstract-content p { color: var(--text-primary); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } .container { padding: 0 16px; } }
+.banner-subtitle { text-wrap: balance; font-size: clamp(1.05rem, 1.95vw, 1.9rem); }
+.authors span { color: inherit; font-weight: inherit; }
+.tldr-content p { color: var(--text-primary); }
+.figrow { display: grid; grid-template-columns: 63fr 35fr; gap: 28px; align-items: start; }
+.figrow figcaption { font-size: 0.98rem; color: var(--text-primary); margin-top: 10px; }
+.results { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
+.toc { max-height: 620px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 12px; padding: 8px; background: #fff; }
+.toc-group + .toc-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); }
+.toc-head { font-weight: 700; font-size: 0.95rem; padding: 6px 8px 2px; color: var(--text-primary); }
+.toc-item { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.93rem; padding: 5px 8px 5px 18px; border: 0; border-radius: 6px;
+            background: none; color: var(--text-primary); cursor: pointer; }
+.toc-item:hover { background: var(--bg-tertiary); }
+.toc-item[aria-current="true"] { background: var(--accent-primary); color: #fff; font-weight: 600; }
+.toc-item:focus-visible { outline: 3px solid var(--accent-secondary); outline-offset: 1px; }
+p.lead.now { margin: 14px 0 4px; }
+@media (max-width: 860px) { .figrow, .results { grid-template-columns: 1fr; } .toc { max-height: 240px; } }
+/* MultiControl colours: blue to purple (EgoControl: blue, pink, orange) */
+:root { --jshine: linear-gradient(to right, rgb(1, 82, 158), rgb(76, 60, 190), rgb(126, 46, 196));
+        --accent-gradient: linear-gradient(135deg, rgb(1, 82, 158), rgb(126, 46, 196));
+        --accent-secondary: #a78bfa; }
+::-webkit-scrollbar-thumb { background: #b9a8f0; }
+/* 27 Nov: "a bit more red": blue to a red-leaning purple */
+:root { --jshine: linear-gradient(to right, rgb(1, 82, 158), rgb(96, 52, 178), rgb(168, 38, 150));
+        --accent-gradient: linear-gradient(135deg, rgb(1, 82, 158), rgb(168, 38, 150)); }
+/* 28 Nov: model section as in the paper: overview on top, the two geometric parts side by side under it.
+   Column widths follow the pictures' aspect ratios (1.07 and 1.43), so both pictures have the same height. */
+.figrow.one { grid-template-columns: 1fr; max-width: 1080px; margin: 0 auto; }
+.figrow.pair { grid-template-columns: 1.07fr 1.43fr; max-width: 1080px; margin: 34px auto 0; gap: 36px; }
+@media (max-width: 860px) { .figrow.one, .figrow.pair { grid-template-columns: 1fr; } }
